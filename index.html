@@ -554,11 +554,41 @@
 
     .footer-note {
       max-width: 1360px;
-      margin: 0 auto 24px;
+      margin: 0 auto 80px;
       padding: 0 20px;
       font-size: 12px;
       color: var(--muted);
       text-align: center;
+    }
+
+    .floating-cta {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      box-shadow: 0 8px 24px rgba(0, 113, 227, 0.35);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .floating-cta:hover {
+      background: #0062c4;
+    }
+
+    .floating-cta.visible {
+      display: inline-flex;
     }
   </style>
 </head>
@@ -627,7 +657,7 @@
     </section>
 
     <!-- Right: Watchlist & Marketplace Launcher -->
-    <section class="panel watchlist-panel">
+    <section class="panel watchlist-panel" id="watchlistSection">
       <div class="panel-header">
         <h2 class="panel-title">
           2. 我的尋寶清單
@@ -653,6 +683,10 @@
   <div class="footer-note">
     所有勾選清單、自訂預算與今日已逛紀錄皆儲存在你的瀏覽器本地（localStorage），不需登入也不會上傳資料。
   </div>
+
+  <button class="floating-cta" id="jumpWatchlistBtn">
+    🔍 已選 <span id="floatingCount">0</span> 件 → 馬上前往四大賣場找貨 ↓
+  </button>
 
   <!-- Checklist Modal -->
   <div class="modal-backdrop" id="checklistModal">
@@ -945,6 +979,10 @@
     function renderWatchlist() {
       const body = document.getElementById("watchlistBody");
       document.getElementById("watchCount").textContent = `${watchlist.length} 件`;
+      const floatingBtn = document.getElementById("jumpWatchlistBtn");
+      document.getElementById("floatingCount").textContent = watchlist.length;
+      if (watchlist.length > 0) floatingBtn.classList.add("visible");
+      else floatingBtn.classList.remove("visible");
 
       if (watchlist.length === 0) {
         body.innerHTML = `
@@ -1090,6 +1128,10 @@
     document.getElementById("resetVisitedBtn").addEventListener("click", () => {
       localStorage.setItem(VISITED_KEY, JSON.stringify({ date: getTodayStr(), map: {} }));
       renderWatchlist();
+    });
+
+    document.getElementById("jumpWatchlistBtn").addEventListener("click", () => {
+      document.getElementById("watchlistSection").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     // Checklist Modal
