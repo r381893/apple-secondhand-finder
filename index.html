@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple 二手尋寶工作台｜FB・蝦皮・Yahoo・旋轉</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-2: #fafafa;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: #e5e5ea;
+      --accent: #0071e3;
+      --accent-soft: #e8f3ff;
+      --fb: #1877f2;
+      --shopee: #ee4d2d;
+      --yahoo: #720e9e;
+      --carousell: #d9232e;
+      --green: #16a34a;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #1d1d1f;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-select, .btn {
+      font-family: inherit;
+      font-size: 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover, .pill-select:hover {
+      border-color: #c7c7cc;
+      background: #f9f9fb;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #0062c4;
+      border-color: #0062c4;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      accent-color: var(--accent);
+      margin: 0;
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .search-bar {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      background: #fff;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 18px 8px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .tab:hover {
+      background: #f0f0f5;
+      color: var(--text);
+    }
+
+    .tab.active {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .catalog-grid {
+      padding: 16px 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 10px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .product-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+      user-select: none;
+    }
+
+    .product-card:hover {
+      border-color: #b8b8c2;
+      transform: translateY(-1px);
+    }
+
+    .product-card.selected {
+      border-color: var(--accent);
+      background: #f5faff;
+      box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.12);
+    }
+
+    .product-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .check-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #c7c7cc;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .product-card.selected .check-dot {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .product-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .product-price-hint {
+      font-size: 11px;
+      color: #48484a;
+      background: #f2f2f7;
+      padding: 2px 7px;
+      border-radius: 6px;
+      align-self: flex-start;
+      margin-top: 4px;
+    }
+
+    /* Right Panel: Watchlist */
+    .watchlist-panel {
+      position: sticky;
+      top: 76px;
+    }
+
+    .safety-banner {
+      margin: 12px 18px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--amber-bg);
+      border: 1px solid #fde68a;
+      font-size: 12px;
+      color: #92400e;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .watchlist-body {
+      padding: 14px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .watch-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .watch-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .watch-item-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .remove-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .remove-btn:hover {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .filter-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mini-field label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mini-field input {
+      width: 100%;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .market-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .market-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .market-btn.fb { background: var(--fb); }
+    .market-btn.shopee { background: var(--shopee); }
+    .market-btn.yahoo { background: var(--yahoo); }
+    .market-btn.carousell { background: var(--carousell); }
+
+    .market-sub {
+      font-size: 10.5px;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .visited-tag {
+      background: rgba(255, 255, 255, 0.24);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+    }
+
+    .fb-tip {
+      font-size: 11.5px;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px 9px;
+    }
+
+    .custom-add {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      place-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .checklist-group {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .checklist-group h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .check-item input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
+    .footer-note {
+      max-width: 1360px;
+      margin: 0 auto 24px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon"></div>
+        <div>
+          <h1>Apple 二手尋寶工作台</h1>
+          <p>先勾選想玩的機型 → 再依序去 FB・蝦皮・Yahoo・旋轉 找貨（免爬蟲、不鎖帳號）</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <select id="sortSelect" class="pill-select" title="各賣場預設排序">
+          <option value="newest">排序：最新上架（搶甜價）</option>
+          <option value="price_asc">排序：價格由低到高</option>
+          <option value="relevance">排序：綜合最相關</option>
+        </select>
+
+        <label class="toggle-label" title="在蝦皮與Yahoo自動加上「二手」關鍵字，減少保護殼與全新店家干擾">
+          <input type="checkbox" id="usedKeywordToggle" checked />
+          蝦皮/Yahoo 自動加「二手」
+        </label>
+
+        <button class="btn" id="openChecklistBtn">📋 面交驗機小抄</button>
+        <a class="btn" href="https://www.us3c.com.tw/promotion-recycle-macbook-pro" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">💰 US3C 回收底價表</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left: Full Apple Catalog -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          1. 全部 Apple 產品清單
+          <span class="badge" id="catalogCount">0 款</span>
+        </h2>
+        <span style="font-size:12px;color:var(--muted);">點擊卡片即可加入／移除右側尋寶清單</span>
+      </div>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="catalogSearch"
+          class="search-input"
+          placeholder="快速篩選機型，例如：15 Pro、M3、Ultra、mini..."
+        />
+      </div>
+
+      <div class="tabs" id="categoryTabs"></div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+
+      <div class="custom-add">
+        <input
+          type="text"
+          id="customProductInput"
+          class="search-input"
+          placeholder="清單沒有？直接輸入自訂機型（例如：MacBook Pro 14 M3 Max）"
+        />
+        <button class="btn btn-primary" id="addCustomBtn">＋ 加入清單</button>
+      </div>
+    </section>
+
+    <!-- Right: Watchlist & Marketplace Launcher -->
+    <section class="panel watchlist-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          2. 我的尋寶清單
+          <span class="badge" id="watchCount">0 件</span>
+        </h2>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" id="resetVisitedBtn" style="font-size:12px;padding:5px 10px;">重置今日已逛</button>
+          <button class="btn" id="clearWatchBtn" style="font-size:12px;padding:5px 10px;">清空</button>
+        </div>
+      </div>
+
+      <div class="safety-banner">
+        <span>🛡️</span>
+        <div>
+          <strong>防鎖帳號原則：</strong>請用正常節奏<strong>逐一點選賣場</strong>逛，不要一次狂開十幾個分頁。臉書請務必確認<strong>賣家有真實評價、註冊時間非新帳號</strong>再約面交！
+        </div>
+      </div>
+
+      <div class="watchlist-body" id="watchlistBody"></div>
+    </section>
+  </main>
+
+  <div class="footer-note">
+    所有勾選清單、自訂預算與今日已逛紀錄皆儲存在你的瀏覽器本地（localStorage），不需登入也不會上傳資料。
+  </div>
+
+  <!-- Checklist Modal -->
+  <div class="modal-backdrop" id="checklistModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2>📋 Apple 二手面交驗機＆避雷小抄</h2>
+        <button class="btn" id="closeChecklistBtn">關閉</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin:4px 0 0;">
+        尤其在 FB Marketplace 看到甜價時，先照這張表過濾一遍再出門。
+      </p>
+
+      <div class="checklist-group">
+        <h3>1. FB 賣家篩選（出發前必看）</h3>
+        <label class="check-item"><input type="checkbox" /> 點進賣家檔案：有「賣家評價」（星等與真實留言），非剛註冊空帳號</label>
+        <label class="check-item"><input type="checkbox" /> 價格低於市價 30% 以上、又拒絕面交只要寄送／匯款 → 直接跳過</label>
+        <label class="check-item"><input type="checkbox" /> 先要實拍圖（含「設定 → 關於本機」序號／電池健康度截圖）</label>
+      </div>
+
+      <div class="checklist-group">
+        <h3>2. iPhone 面交必查</h3>
+        <label class="check-item"><input type="checkbox" /> 設定 → 一般 → 關於本機：檢查有無「未知的零件／更換紀錄」</label>
+        <label class="check-item"><input type="checkbox" /> 電池健康度與循環次數、實測充電孔／無線充電正常</label>
+        <label class="check-item"><input type="checkbox" /> 螢幕原彩顯示（True Tone）、Face ID、前後鏡頭各焦段與錄音</label>
+        <label class="check-item"><input type="checkbox" /> 現場「清除所有內容和設定」並確認已關閉「尋找我的 iPhone」（無啟用鎖定）</label>
+      </div>
+
+      <div class="checklist-group">
+        <h3>3. MacBook 面交必查</h3>
+        <label class="check-item"><input type="checkbox" /> 檢查有無 MDM 企業監管鎖（重置開機看是否跳遠端管理，或在終端機查 profiles）</label>
+        <label class="check-item"><input type="checkbox" /> 系統報告 → 電源：看電池循環次數與最大容量 %</label>
+        <label class="check-item"><input type="checkbox" /> 螢幕檢查亮暗點、鍍膜脫落、鍵盤印痕、轉軸鬆緊度</label>
+        <label class="check-item"><input type="checkbox" /> 每個 Type-C / MagSafe 孔、喇叭、觸控板、Touch ID 實測</label>
+      </div>
+
+      <div class="checklist-group">
+        <h3>4. Apple Watch / iPad 面交必查</h3>
+        <label class="check-item"><input type="checkbox" /> Apple Watch：確認已從原手機「取消配對」並解除啟用鎖定、檢查電池健康度與錶冠／側鍵</label>
+        <label class="check-item"><input type="checkbox" /> iPad：檢查機身是否彎曲、螢幕觸控斷觸、Face ID / Touch ID、Apple Pencil 磁吸配對</label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const APPLE_CATALOG = [
+      // iPhone
+      { id: "ip17pm", cat: "iPhone", name: "iPhone 17 Pro Max", query: "iPhone 17 Pro Max", hint: "2025 旗艦", min: 28000, max: 45000 },
+      { id: "ip17p", cat: "iPhone", name: "iPhone 17 Pro", query: "iPhone 17 Pro", hint: "2025 旗艦", min: 24000, max: 39000 },
+      { id: "ip17air", cat: "iPhone", name: "iPhone 17 Air", query: "iPhone 17 Air", hint: "2025 超薄", min: 20000, max: 33000 },
+      { id: "ip17", cat: "iPhone", name: "iPhone 17", query: "iPhone 17", hint: "2025 標準版", min: 18000, max: 29000 },
+      { id: "ip16pm", cat: "iPhone", name: "iPhone 16 Pro Max", query: "iPhone 16 Pro Max", hint: "2024 旗艦", min: 22000, max: 36000 },
+      { id: "ip16p", cat: "iPhone", name: "iPhone 16 Pro", query: "iPhone 16 Pro", hint: "2024 旗艦", min: 19000, max: 31000 },
+      { id: "ip16plus", cat: "iPhone", name: "iPhone 16 Plus", query: "iPhone 16 Plus", hint: "2024 大螢幕", min: 16000, max: 26000 },
+      { id: "ip16", cat: "iPhone", name: "iPhone 16", query: "iPhone 16", hint: "2024 標準版", min: 14000, max: 23000 },
+      { id: "ip16e", cat: "iPhone", name: "iPhone 16e", query: "iPhone 16e", hint: "2025 入門機", min: 10000, max: 18000 },
+      { id: "ip15pm", cat: "iPhone", name: "iPhone 15 Pro Max", query: "iPhone 15 Pro Max", hint: "2023 鈦金屬・Type-C", min: 18000, max: 29000 },
+      { id: "ip15p", cat: "iPhone", name: "iPhone 15 Pro", query: "iPhone 15 Pro", hint: "2023 熱門保值款", min: 15000, max: 25000 },
+      { id: "ip15plus", cat: "iPhone", name: "iPhone 15 Plus", query: "iPhone 15 Plus", hint: "2023 續航王", min: 12000, max: 20000 },
+      { id: "ip15", cat: "iPhone", name: "iPhone 15", query: "iPhone 15", hint: "2023 Type-C", min: 11000, max: 18000 },
+      { id: "ip14pm", cat: "iPhone", name: "iPhone 14 Pro Max", query: "iPhone 14 Pro Max", hint: "2022 動態島", min: 13000, max: 21000 },
+      { id: "ip14p", cat: "iPhone", name: "iPhone 14 Pro", query: "iPhone 14 Pro", hint: "2022", min: 11000, max: 18000 },
+      { id: "ip14", cat: "iPhone", name: "iPhone 14", query: "iPhone 14", hint: "2022", min: 7500, max: 13500 },
+      { id: "ip13pm", cat: "iPhone", name: "iPhone 13 Pro Max", query: "iPhone 13 Pro Max", hint: "2021 經典神機", min: 10000, max: 17000 },
+      { id: "ip13p", cat: "iPhone", name: "iPhone 13 Pro", query: "iPhone 13 Pro", hint: "2021 120Hz", min: 8500, max: 14500 },
+      { id: "ip13mini", cat: "iPhone", name: "iPhone 13 mini", query: "iPhone 13 mini", hint: "絕版小手機・超好脫手", min: 6500, max: 12000 },
+      { id: "ip13", cat: "iPhone", name: "iPhone 13", query: "iPhone 13", hint: "2021", min: 6000, max: 10500 },
+      { id: "ipse3", cat: "iPhone", name: "iPhone SE 3", query: "iPhone SE3", hint: "實體 Home 鍵備用機", min: 4000, max: 8000 },
+
+      // Apple Watch
+      { id: "awu3", cat: "Apple Watch", name: "Apple Watch Ultra 3", query: "Apple Watch Ultra 3", hint: "2025 旗艦運動", min: 16000, max: 25000 },
+      { id: "awu2", cat: "Apple Watch", name: "Apple Watch Ultra 2", query: "Apple Watch Ultra 2", hint: "2023/2024 鈦金屬", min: 12000, max: 20000 },
+      { id: "awu1", cat: "Apple Watch", name: "Apple Watch Ultra", query: "Apple Watch Ultra", hint: "初代 Ultra・高 CP", min: 8000, max: 14000 },
+      { id: "aws11", cat: "Apple Watch", name: "Apple Watch Series 11", query: "Apple Watch S11", hint: "2025", min: 8500, max: 14000 },
+      { id: "aws10", cat: "Apple Watch", name: "Apple Watch Series 10", query: "Apple Watch S10", hint: "2024 更薄大螢幕", min: 6500, max: 11500 },
+      { id: "aws9", cat: "Apple Watch", name: "Apple Watch Series 9", query: "Apple Watch S9", hint: "2023 雙指互點", min: 5000, max: 9000 },
+      { id: "aws8", cat: "Apple Watch", name: "Apple Watch Series 8", query: "Apple Watch S8", hint: "2022", min: 3800, max: 7000 },
+      { id: "aws7", cat: "Apple Watch", name: "Apple Watch Series 7", query: "Apple Watch S7", hint: "2021 快充入門", min: 2800, max: 5500 },
+      { id: "awse3", cat: "Apple Watch", name: "Apple Watch SE 3", query: "Apple Watch SE 3", hint: "平價新款", min: 4500, max: 7500 },
+      { id: "awse2", cat: "Apple Watch", name: "Apple Watch SE 2", query: "Apple Watch SE 2", hint: "高 CP 入手款", min: 2800, max: 5500 },
+
+      // MacBook & Mac
+      { id: "mba13m4", cat: "MacBook / Mac", name: "MacBook Air 13 M4", query: "MacBook Air M4 13", hint: "2025 標配 16G", min: 22000, max: 34000 },
+      { id: "mba15m4", cat: "MacBook / Mac", name: "MacBook Air 15 M4", query: "MacBook Air M4 15", hint: "2025 大螢幕輕薄", min: 27000, max: 40000 },
+      { id: "mba13m3", cat: "MacBook / Mac", name: "MacBook Air 13 M3", query: "MacBook Air M3 13", hint: "2024", min: 18000, max: 29000 },
+      { id: "mba15m3", cat: "MacBook / Mac", name: "MacBook Air 15 M3", query: "MacBook Air M3 15", hint: "2024", min: 22000, max: 33000 },
+      { id: "mba13m2", cat: "MacBook / Mac", name: "MacBook Air 13 M2", query: "MacBook Air M2 13", hint: "2022 新模具・超熱門", min: 14000, max: 23000 },
+      { id: "mba15m2", cat: "MacBook / Mac", name: "MacBook Air 15 M2", query: "MacBook Air M2 15", hint: "2023", min: 18000, max: 27000 },
+      { id: "mba13m1", cat: "MacBook / Mac", name: "MacBook Air 13 M1", query: "MacBook Air M1", hint: "經典神機・好賣", min: 9500, max: 16000 },
+      { id: "mbp14m4", cat: "MacBook / Mac", name: "MacBook Pro 14 M4", query: "MacBook Pro 14 M4", hint: "2024 旗艦", min: 34000, max: 54000 },
+      { id: "mbp14m4pro", cat: "MacBook / Mac", name: "MacBook Pro 14 M4 Pro / Max", query: "MacBook Pro 14 M4 Pro", hint: "2024 高階", min: 45000, max: 72000 },
+      { id: "mbp16m4", cat: "MacBook / Mac", name: "MacBook Pro 16 M4 Pro / Max", query: "MacBook Pro 16 M4", hint: "2024 頂規", min: 48000, max: 78000 },
+      { id: "mbp14m3", cat: "MacBook / Mac", name: "MacBook Pro 14 M3", query: "MacBook Pro 14 M3", hint: "2023", min: 28000, max: 45000 },
+      { id: "mbp14m3pro", cat: "MacBook / Mac", name: "MacBook Pro 14 M3 Pro / Max", query: "MacBook Pro 14 M3 Pro", hint: "2023 高階", min: 35000, max: 58000 },
+      { id: "mbp16m3", cat: "MacBook / Mac", name: "MacBook Pro 16 M3 Pro / Max", query: "MacBook Pro 16 M3", hint: "2023 大螢幕", min: 38000, max: 62000 },
+      { id: "mbp13m2", cat: "MacBook / Mac", name: "MacBook Pro 13 M2 (Touch Bar)", query: "MacBook Pro 13 M2", hint: "2022 末代 Touch Bar", min: 15000, max: 25000 },
+      { id: "mbp14m2", cat: "MacBook / Mac", name: "MacBook Pro 14 M2 Pro / Max", query: "MacBook Pro 14 M2", hint: "2023", min: 25000, max: 42000 },
+      { id: "mbp16m2", cat: "MacBook / Mac", name: "MacBook Pro 16 M2 Pro / Max", query: "MacBook Pro 16 M2", hint: "2023 大螢幕", min: 28000, max: 46000 },
+      { id: "mbp13m1", cat: "MacBook / Mac", name: "MacBook Pro 13 M1 (Touch Bar)", query: "MacBook Pro 13 M1", hint: "2020 平價 Pro", min: 11000, max: 18500 },
+      { id: "mbp14m1", cat: "MacBook / Mac", name: "MacBook Pro 14 M1 Pro / Max", query: "MacBook Pro 14 M1 Pro", hint: "二手高 CP 神機", min: 19000, max: 32000 },
+      { id: "mbp16m1", cat: "MacBook / Mac", name: "MacBook Pro 16 M1 Pro / Max", query: "MacBook Pro 16 M1 Pro", hint: "大螢幕高 CP", min: 23000, max: 38000 },
+      { id: "macminim4", cat: "MacBook / Mac", name: "Mac mini M4", query: "Mac mini M4", hint: "超迷你桌機・爆紅", min: 12000, max: 20000 },
+      { id: "macminim2", cat: "MacBook / Mac", name: "Mac mini M2", query: "Mac mini M2", hint: "平價桌機", min: 8000, max: 14000 },
+      { id: "macstudio", cat: "MacBook / Mac", name: "Mac Studio", query: "Mac Studio", hint: "工作站", min: 28000, max: 55000 },
+      { id: "imac24", cat: "MacBook / Mac", name: "iMac 24 吋 (M1/M3/M4)", query: "iMac 24", hint: "一體機", min: 18000, max: 38000 },
+
+      // iPad
+      { id: "ipadprom4", cat: "iPad", name: "iPad Pro M4 (11/13吋)", query: "iPad Pro M4", hint: "OLED 超薄", min: 22000, max: 38000 },
+      { id: "ipadprom2", cat: "iPad", name: "iPad Pro M2 (11/12.9吋)", query: "iPad Pro M2", hint: "2022", min: 15000, max: 27000 },
+      { id: "ipadprom1", cat: "iPad", name: "iPad Pro M1 (11/12.9吋)", query: "iPad Pro M1", hint: "高 CP 120Hz", min: 12000, max: 21000 },
+      { id: "ipadairm3", cat: "iPad", name: "iPad Air M3", query: "iPad Air M3", hint: "2025", min: 13000, max: 21000 },
+      { id: "ipadairm2", cat: "iPad", name: "iPad Air M2", query: "iPad Air M2", hint: "2024", min: 11000, max: 18500 },
+      { id: "ipadair5", cat: "iPad", name: "iPad Air 5 (M1)", query: "iPad Air 5", hint: "熱門保值", min: 8500, max: 14500 },
+      { id: "ipadmini7", cat: "iPad", name: "iPad mini 7 (A17 Pro)", query: "iPad mini 7", hint: "手遊／隨身神機", min: 10000, max: 16500 },
+      { id: "ipadmini6", cat: "iPad", name: "iPad mini 6", query: "iPad mini 6", hint: "超好轉賣", min: 7000, max: 12000 },
+      { id: "ipad10", cat: "iPad", name: "iPad 10 / 11 代", query: "iPad 10", hint: "追劇入門", min: 6000, max: 11000 },
+
+      // 音訊與配件
+      { id: "app3", cat: "耳機 / 配件", name: "AirPods Pro 3", query: "AirPods Pro 3", hint: "最新降噪耳機", min: 4500, max: 7500 },
+      { id: "app2", cat: "耳機 / 配件", name: "AirPods Pro 2 (USB-C)", query: "AirPods Pro 2", hint: "注意防假貨・務必驗序號", min: 3000, max: 5500 },
+      { id: "ap4", cat: "耳機 / 配件", name: "AirPods 4 (主動降噪)", query: "AirPods 4", hint: "半入耳降噪", min: 2500, max: 4800 },
+      { id: "apmax", cat: "耳機 / 配件", name: "AirPods Max", query: "AirPods Max", hint: "耳罩旗艦", min: 7500, max: 14500 },
+      { id: "pencilpro", cat: "耳機 / 配件", name: "Apple Pencil Pro", query: "Apple Pencil Pro", hint: "M4/M2 iPad 專用", min: 2200, max: 3600 },
+      { id: "homepod2", cat: "耳機 / 配件", name: "HomePod 2 / mini", query: "HomePod", hint: "智慧音箱", min: 1200, max: 7500 },
+      { id: "atv4k", cat: "耳機 / 配件", name: "Apple TV 4K", query: "Apple TV 4K", hint: "客廳神物", min: 2200, max: 4200 }
+    ];
+
+    const STORAGE_KEY = "apple_hunter_watchlist_v1";
+    const VISITED_KEY = "apple_hunter_visited_v1";
+
+    const categories = ["全部", "iPhone", "Apple Watch", "MacBook / Mac", "iPad", "耳機 / 配件"];
+    let activeCategory = "全部";
+    let searchTerm = "";
+
+    function loadWatchlist() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveWatchlist(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    function loadVisited() {
+      try {
+        const data = JSON.parse(localStorage.getItem(VISITED_KEY));
+        if (!data || data.date !== getTodayStr()) {
+          return { date: getTodayStr(), map: {} };
+        }
+        return data;
+      } catch {
+        return { date: getTodayStr(), map: {} };
+      }
+    }
+
+    function markVisited(itemId, market) {
+      const data = loadVisited();
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      data.map[`${itemId}_${market}`] = timeStr;
+      localStorage.setItem(VISITED_KEY, JSON.stringify(data));
+      renderWatchlist();
+    }
+
+    let watchlist = loadWatchlist();
+
+    function buildMarketUrls(item) {
+      const sortMode = document.getElementById("sortSelect").value;
+      const addUsed = document.getElementById("usedKeywordToggle").checked;
+
+      const baseQuery = [item.query, item.extra || ""].join(" ").trim();
+      const usedQuery = addUsed && !baseQuery.includes("二手") ? `${baseQuery} 二手` : baseQuery;
+
+      const minP = item.min ? String(item.min).trim() : "";
+      const maxP = item.max ? String(item.max).trim() : "";
+
+      // 1. Facebook Marketplace
+      const fbParams = new URLSearchParams({ query: baseQuery });
+      if (minP) fbParams.set("minPrice", minP);
+      if (maxP) fbParams.set("maxPrice", maxP);
+      if (sortMode === "newest") fbParams.set("sortBy", "creation_time_descend");
+      else if (sortMode === "price_asc") fbParams.set("sortBy", "price_ascend");
+      const fbUrl = `https://www.facebook.com/marketplace/search?${fbParams.toString()}`;
+
+      // 2. Shopee TW
+      const spParams = new URLSearchParams({ keyword: usedQuery });
+      if (minP) spParams.set("minPrice", minP);
+      if (maxP) spParams.set("maxPrice", maxP);
+      if (sortMode === "newest") spParams.set("sortBy", "ctime");
+      else if (sortMode === "price_asc") {
+        spParams.set("sortBy", "price");
+        spParams.set("order", "asc");
+      } else {
+        spParams.set("sortBy", "relevancy");
+      }
+      const shopeeUrl = `https://shopee.tw/search?${spParams.toString()}`;
+
+      // 3. Yahoo Auctions TW
+      const yhParams = new URLSearchParams({ p: usedQuery });
+      const yahooUrl = `https://tw.bid.yahoo.com/search/auction/product?${yhParams.toString()}`;
+
+      // 4. Carousell TW
+      const crParams = new URLSearchParams();
+      if (sortMode === "newest") crParams.set("sort_by", "3");
+      else if (sortMode === "price_asc") crParams.set("sort_by", "4");
+      const crQs = crParams.toString() ? `?${crParams.toString()}` : "";
+      const carousellUrl = `https://tw.carousell.com/search/${encodeURIComponent(baseQuery)}/${crQs}`;
+
+      return { fbUrl, shopeeUrl, yahooUrl, carousellUrl };
+    }
+
+    function renderTabs() {
+      const el = document.getElementById("categoryTabs");
+      el.innerHTML = categories.map(cat => {
+        const count = cat === "全部"
+          ? APPLE_CATALOG.length
+          : APPLE_CATALOG.filter(p => p.cat === cat).length;
+        return `<button class="tab ${activeCategory === cat ? "active" : ""}" data-cat="${cat}">${cat} (${count})</button>`;
+      }).join("");
+
+      el.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderTabs();
+          renderCatalog();
+        });
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const selectedIds = new Set(watchlist.map(w => w.id));
+
+      const filtered = APPLE_CATALOG.filter(p => {
+        const matchCat = activeCategory === "全部" || p.cat === activeCategory;
+        const q = searchTerm.trim().toLowerCase();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.hint.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById("catalogCount").textContent = `${filtered.length} 款`;
+
+      grid.innerHTML = filtered.map(p => {
+        const isSel = selectedIds.has(p.id);
+        return `
+          <div class="product-card ${isSel ? "selected" : ""}" data-id="${p.id}">
+            <div class="product-top">
+              <div class="product-name">${p.name}</div>
+              <div class="check-dot">${isSel ? "✓" : ""}</div>
+            </div>
+            <div class="product-meta">${p.cat}・${p.hint}</div>
+            <div class="product-price-hint">參考區間 $${p.min.toLocaleString()}–$${p.max.toLocaleString()}</div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".product-card").forEach(card => {
+        card.addEventListener("click", () => toggleProduct(card.dataset.id));
+      });
+    }
+
+    function toggleProduct(id) {
+      const exists = watchlist.findIndex(w => w.id === id);
+      if (exists >= 0) {
+        watchlist.splice(exists, 1);
+      } else {
+        const prod = APPLE_CATALOG.find(p => p.id === id);
+        if (!prod) return;
+        watchlist.unshift({
+          id: prod.id,
+          name: prod.name,
+          query: prod.query,
+          extra: "",
+          min: prod.min,
+          max: prod.max
+        });
+      }
+      saveWatchlist(watchlist);
+      renderCatalog();
+      renderWatchlist();
+    }
+
+    function renderWatchlist() {
+      const body = document.getElementById("watchlistBody");
+      document.getElementById("watchCount").textContent = `${watchlist.length} 件`;
+
+      if (watchlist.length === 0) {
+        body.innerHTML = `
+          <div class="empty-state">
+            👈 先從左邊點選你有興趣的 Apple 產品<br/>
+            選好後這裡會幫你排好 <strong>FB → 蝦皮 → Yahoo → 旋轉</strong> 的直達搜尋按鈕！
+          </div>
+        `;
+        return;
+      }
+
+      const visited = loadVisited().map;
+
+      body.innerHTML = watchlist.map(item => {
+        const urls = buildMarketUrls(item);
+        const vFb = visited[`${item.id}_fb`];
+        const vSp = visited[`${item.id}_shopee`];
+        const vYh = visited[`${item.id}_yahoo`];
+        const vCr = visited[`${item.id}_carousell`];
+
+        return `
+          <div class="watch-item" data-id="${item.id}">
+            <div class="watch-item-header">
+              <div class="watch-item-title">${item.name}</div>
+              <button class="remove-btn" data-remove="${item.id}">✕ 移除</button>
+            </div>
+
+            <div class="filter-row">
+              <div class="mini-field">
+                <label>補充關鍵字（容量/顏色等）</label>
+                <input type="text" data-field="extra" value="${escapeHtml(item.extra || "")}" placeholder="例：256G / 16G" />
+              </div>
+              <div class="mini-field">
+                <label>最低價（濾配件）</label>
+                <input type="number" data-field="min" value="${item.min || ""}" placeholder="最低" />
+              </div>
+              <div class="mini-field">
+                <label>目標最高價</label>
+                <input type="number" data-field="max" value="${item.max || ""}" placeholder="最高" />
+              </div>
+            </div>
+
+            <div class="fb-tip">
+              💡 <strong>順序 1（臉書）提醒：</strong>點商品後先看賣家檔案「評價星等＋加入年份」，無評價或低價拒面交直接略過。
+            </div>
+
+            <div class="market-grid">
+              <a class="market-btn fb" href="${urls.fbUrl}" target="_blank" rel="noopener noreferrer" data-visit="${item.id}|fb">
+                <span>1. Facebook</span>
+                ${vFb ? `<span class="visited-tag">✓ ${vFb}</span>` : `<span class="market-sub">看評價 →</span>`}
+              </a>
+              <a class="market-btn shopee" href="${urls.shopeeUrl}" target="_blank" rel="noopener noreferrer" data-visit="${item.id}|shopee">
+                <span>2. 蝦皮購物</span>
+                ${vSp ? `<span class="visited-tag">✓ ${vSp}</span>` : `<span class="market-sub">直達 →</span>`}
+              </a>
+              <a class="market-btn yahoo" href="${urls.yahooUrl}" target="_blank" rel="noopener noreferrer" data-visit="${item.id}|yahoo">
+                <span>3. Yahoo 拍賣</span>
+                ${vYh ? `<span class="visited-tag">✓ ${vYh}</span>` : `<span class="market-sub">直達 →</span>`}
+              </a>
+              <a class="market-btn carousell" href="${urls.carousellUrl}" target="_blank" rel="noopener noreferrer" data-visit="${item.id}|carousell">
+                <span>4. 旋轉拍賣</span>
+                ${vCr ? `<span class="visited-tag">✓ ${vCr}</span>` : `<span class="market-sub">直達 →</span>`}
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      body.querySelectorAll("[data-remove]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          watchlist = watchlist.filter(w => w.id !== btn.dataset.remove);
+          saveWatchlist(watchlist);
+          renderCatalog();
+          renderWatchlist();
+        });
+      });
+
+      body.querySelectorAll(".watch-item input").forEach(input => {
+        input.addEventListener("change", () => {
+          const id = input.closest(".watch-item").dataset.id;
+          const field = input.dataset.field;
+          const item = watchlist.find(w => w.id === id);
+          if (!item) return;
+          item[field] = field === "extra" ? input.value : (input.value ? Number(input.value) : "");
+          saveWatchlist(watchlist);
+          renderWatchlist();
+        });
+      });
+
+      body.querySelectorAll("[data-visit]").forEach(a => {
+        a.addEventListener("click", () => {
+          const [id, market] = a.dataset.visit.split("|");
+          markVisited(id, market);
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // Event listeners
+    document.getElementById("catalogSearch").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", renderWatchlist);
+    document.getElementById("usedKeywordToggle").addEventListener("change", renderWatchlist);
+
+    document.getElementById("addCustomBtn").addEventListener("click", () => {
+      const input = document.getElementById("customProductInput");
+      const val = input.value.trim();
+      if (!val) return;
+      const customId = "custom_" + Date.now();
+      watchlist.unshift({
+        id: customId,
+        name: val,
+        query: val,
+        extra: "",
+        min: "",
+        max: ""
+      });
+      input.value = "";
+      saveWatchlist(watchlist);
+      renderWatchlist();
+    });
+
+    document.getElementById("customProductInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("addCustomBtn").click();
+    });
+
+    document.getElementById("clearWatchBtn").addEventListener("click", () => {
+      if (watchlist.length === 0) return;
+      if (confirm("確定要清空目前的尋寶清單嗎？")) {
+        watchlist = [];
+        saveWatchlist(watchlist);
+        renderCatalog();
+        renderWatchlist();
+      }
+    });
+
+    document.getElementById("resetVisitedBtn").addEventListener("click", () => {
+      localStorage.setItem(VISITED_KEY, JSON.stringify({ date: getTodayStr(), map: {} }));
+      renderWatchlist();
+    });
+
+    // Checklist Modal
+    const modal = document.getElementById("checklistModal");
+    document.getElementById("openChecklistBtn").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeChecklistBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    // Initial render
+    renderTabs();
+    renderCatalog();
+    renderWatchlist();
+  </script>
+</body>
+</html>
